@@ -19,7 +19,7 @@ I'm available for full-time roles and for consulting. You can read my résumé a
 
 <table>
   <tr>
-    <td align="center" width="200">
+    <td align="center" width="34%">
       <a href="https://tylerfeldstein.us/?tip=1"><picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/coin-still.png">
         <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/coin-dark.gif">
