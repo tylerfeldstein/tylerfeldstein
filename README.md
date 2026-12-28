@@ -1,9 +1,11 @@
+<p>
 <a href="https://tylerfeldstein.us"><picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="images/tf-dark-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="images/tf-light-still.svg">
   <source media="(prefers-color-scheme: dark)" srcset="images/tf-dark.svg">
   <img src="images/tf-light.svg" width="33%" align="left" alt="tf., opens tylerfeldstein.us">
 </picture></a>
+</p>
 
 ### Tyler Feldstein
 
