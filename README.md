@@ -19,18 +19,34 @@ I'm available for full-time roles and for consulting. You can read my résumé a
 
 <table>
   <tr>
-    <td align="center" width="34%">
-      <a href="https://tylerfeldstein.us/?tip=1"><picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/coin-still.png">
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/coin-dark.gif">
-        <img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/coin-light.gif" width="150" alt="A gold Bitcoin that turns">
-      </picture></a>
+    <td align="center" width="33%">
+      <a href="https://tylerfeldstein.us/?tip=bitcoin"><picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/bitcoin.png">
+        <img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/bitcoin.webp" width="130" alt="A gold Bitcoin that turns">
+      </picture></a><br>
+      <a href="https://tylerfeldstein.us/?tip=bitcoin"><img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/bitcoin-button.png" width="130" alt="Donate Bitcoin"></a><br>
+      <sub>My favorite</sub>
     </td>
-    <td>
-      <b>Bitcoin is my favorite.</b><br>
-      Pick an amount and pay from any wallet or exchange app.<br><br>
-      <a href="https://tylerfeldstein.us/?tip=1"><img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/button.png" height="44" alt="Donate Bitcoin"></a><br><br>
-      Rather use a card or PayPal?<br><br>
+    <td align="center" width="33%">
+      <a href="https://tylerfeldstein.us/?tip=zcash"><picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/zcash.png">
+        <img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/zcash.webp" width="130" alt="A black and gold Zcash coin that turns">
+      </picture></a><br>
+      <a href="https://tylerfeldstein.us/?tip=zcash"><img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/zcash-button.png" width="130" alt="Donate Zcash"></a><br>
+      <sub>Shielded</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://tylerfeldstein.us/?tip=monero"><picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/monero.png">
+        <img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/monero.webp" width="130" alt="A copper and silver Monero coin that turns">
+      </picture></a><br>
+      <a href="https://tylerfeldstein.us/?tip=monero"><img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/monero-button.png" width="130" alt="Donate Monero"></a><br>
+      <sub>Private</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3">
+      Pick a coin to get its address and QR code. Rather use a card or PayPal?<br><br>
       <a href="https://buymeacoffee.com/tylerfeldstein"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="38" alt="Buy me a coffee"></a>
     </td>
   </tr>
