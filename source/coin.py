@@ -1,5 +1,5 @@
-"""The relief of each coin as a height map, drawn here: the sign, a rim, a beaded ring, lettering, engraved lines: python3 coin.py [bitcoin|zcash|monero]
-The signs of Zcash and Monero follow their official marks. r/<coin>-m.npy says which parts are the second metal."""
+"""The relief of each coin as a height map, drawn here: the sign, a rim, a beaded ring, lettering, engraved lines: python3 coin.py [bitcoin|lightning|ethereum|zcash|monero]
+The signs of Ethereum, Zcash and Monero follow their official marks; the bolt is the one on the tip jar. r/<coin>-m.npy says which parts are the second metal."""
 import numpy as np, math, sys
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as nd
@@ -20,9 +20,11 @@ def bitcoin():
     im=im.rotate(-14,Image.BICUBIC); return np.array(im)>127
 def outline(points,scale):
     im=Image.new('L',(N,N),0); ImageDraw.Draw(im).polygon([(R+(x-12)*scale*R,R+(y-12)*scale*R) for x,y in points],fill=255); return np.array(im)>127
+def lightning(): return outline([(13.875,3),(6,13.5),(10.875,13.5),(9.75,21),(18,10.125),(12.75,10.125)],.0665)
+def ethereum(): return outline([(12.056,0),(4.69,12.223),(12.056,16.577),(19.421,12.227)],.0475)|outline([(11.944,17.97),(4.58,13.62),(11.944,24),(19.313,13.62)],.0475)
 def zcash(): return outline([(10.992,4.418),(13.006,4.418),(13.006,6.432),(16.281,6.43),(16.281,8.256),(11.201,15.145),(16.281,15.145),(16.281,17.568),(13.006,17.568),(13.006,19.574),(10.994,19.574),(10.994,17.568),(7.72,17.568),(7.72,15.742),(12.794,8.854),(7.719,8.854),(7.719,6.432),(10.992,6.432)],.077)
 def monero(): return outline([(4.195,5.729),(12,13.545),(19.805,5.73),(19.805,15.825),(23.382,15.825),(22.245,18.236),(17.205,18.236),(17.205,11.885),(13.819,15.306),(12.031,17.096),(10.217,15.306),(6.795,11.886),(6.795,18.237),(1.758,18.237),(.618,15.825),(4.195,15.825)],.0535)
-COINS={'bitcoin':(bitcoin,('VIRES IN NUMERIS',.112),('TWENTY-ONE MILLION',.098)),'zcash':(zcash,('ZERO KNOWLEDGE',.112),('TWENTY-ONE MILLION',.098)),'monero':(monero,('PRIVATE BY DEFAULT',.098),('ONE EQUALS ONE',.112))}
+COINS={'bitcoin':(bitcoin,('VIRES IN NUMERIS',.112),('TWENTY-ONE MILLION',.098)),'lightning':(lightning,('INSTANT BITCOIN',.112),('TWENTY-ONE MILLION',.098)),'ethereum':(ethereum,('WORLD COMPUTER',.112),('PROOF OF STAKE',.112)),'zcash':(zcash,('ZERO KNOWLEDGE',.112),('TWENTY-ONE MILLION',.098)),'monero':(monero,('PRIVATE BY DEFAULT',.098),('ONE EQUALS ONE',.112))}
 name=sys.argv[1] if len(sys.argv)>1 else 'bitcoin'; sign,top,low=COINS[name]; B=sign()
 H=np.zeros((N,N),'f4')
 # field, slightly dished, with fine engraved sun lines that stop short of the letter
