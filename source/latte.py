@@ -1,9 +1,9 @@
-"""The turning latte in a double-walled glass, above the "Buy me a coffee" button, with the size, the length and the speed of the coins:
-python3 latte_art.py ART.png; blender -b -P latte.py -- ART.png FRAMES_DIR [first frame only: 1]; python3 donate.py latte FRAMES_DIR
+"""The latte in a double-walled glass above the "Buy me a coffee" button: milk is poured, and a tulip grows.
+python3 latte_art.py ART_DIR; blender -b -P latte.py -- ART_DIR FRAMES_DIR [only these pictures: 0 20 40]; python3 donate.py latte ART_DIR FRAMES_DIR
 The glass is clear, so the page shows through it. Its edges are a middle grey that can be seen on white and on black."""
-import bpy,sys,math
+import bpy,sys,math,json
 from mathutils import Vector
-A=sys.argv[sys.argv.index('--')+1:]; ART,OUT=A[:2]; N=48; ONE=len(A)>2
+A=sys.argv[sys.argv.index('--')+1:]; ART,OUT=A[:2]; POUR=json.load(open(ART+'/pour.json')); ONLY=[int(i) for i in A[2:]] or range(len(POUR))
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
 def nodes(name):
     m=bpy.data.materials.new(name); m.use_nodes=True; t=m.node_tree; return m,t,t.nodes['Principled BSDF'],t.nodes['Material Output']
@@ -40,11 +40,11 @@ e=ra.color_ramp.elements; e[0].position=.03; e[0].color=(.36,.155,.052,1); e[1].
 for p,c in ((.80,(.68,.38,.17,1)),(.86,(.88,.67,.43,1)),(.97,(.88,.65,.40,1)),(1.0,(.42,.17,.05,1))): q=e.new(p); q.color=c
 b.inputs['Roughness'].default_value=.45; b.inputs['Subsurface Weight'].default_value=.25; b.inputs['Subsurface Radius'].default_value=(.12,.06,.03)
 TOP=1.492; lathe('drink',[(r*.985,z+.012) for r,z in smooth(bowl) if z<TOP-.03]+[(.970,TOP-.008),(.962,TOP)],m)
-m,t,b,_=nodes('art'); tx=t.nodes.new('ShaderNodeTexImage'); tx.image=bpy.data.images.load(ART); t.links.new(tx.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.42; b.inputs['Specular IOR Level'].default_value=.22
+m,t,b,_=nodes('art'); tx=t.nodes.new('ShaderNodeTexImage'); tx.image=bpy.data.images.load(ART+'/00.png'); t.links.new(tx.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.42; b.inputs['Specular IOR Level'].default_value=.22
 n=160; me=bpy.data.meshes.new('art'); me.from_pydata([(.964*math.cos(2*math.pi*k/n),.964*math.sin(2*math.pi*k/n),0) for k in range(n)],[],[tuple(range(n))]); art=bpy.data.objects.new('art',me); S.collection.objects.link(art); art.location.z=TOP; me.materials.append(m); uv=me.uv_layers.new()
 for l in me.loops: c=me.vertices[l.vertex_index].co; uv.data[l.index].uv=((c.x/.964+1)/2,(c.y/.964+1)/2)
 # camera, and three lights: key high front-left, soft fill, rim from behind
-el=math.radians(31); aim=Vector((0,0,.815)); cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); S.collection.objects.link(cam); S.camera=cam; cam.location=aim+Vector((0,-math.cos(el),math.sin(el)))*12; cam.rotation_euler=(aim-cam.location).to_track_quat('-Z','Y').to_euler(); cam.data.type='ORTHO'; cam.data.ortho_scale=2.33
+el=math.radians(31); aim=Vector((0,0,.93)); cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); S.collection.objects.link(cam); S.camera=cam; cam.location=aim+Vector((0,-math.cos(el),math.sin(el)))*12; cam.rotation_euler=(aim-cam.location).to_track_quat('-Z','Y').to_euler(); cam.data.type='ORTHO'; cam.data.ortho_scale=2.50
 def light(loc,power,x,y):
     l=bpy.data.lights.new('l','AREA'); l.energy=power; l.shape='RECTANGLE'; l.size=x; l.size_y=y; q=bpy.data.objects.new('l',l); S.collection.objects.link(q); q.location=loc; q.rotation_euler=(Vector((0,0,.8))-q.location).to_track_quat('-Z','Y').to_euler()
 light((-4.2,-3.8,4.6),300,1.3,3.2); light((4.6,-3.2,2.2),100,1.2,3.5); light((1.5,4.5,4.5),130,2,2)
@@ -56,5 +56,15 @@ w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Back
 S.render.engine='CYCLES'; S.cycles.samples=160; S.cycles.use_denoising=True; S.cycles.seed=1; S.cycles.transparent_max_bounces=24; S.render.film_transparent=True; S.view_settings.view_transform='Standard'
 pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='METAL'; pr.get_devices(); [setattr(d,'use',d.type=='METAL') for d in pr.devices]; S.cycles.device='GPU'
 S.render.use_persistent_data=True; S.render.resolution_x=S.render.resolution_y=480; S.render.image_settings.file_format='PNG'; S.render.image_settings.color_mode='RGBA'
-for i in range(1 if ONE else N-11):      # the rest at the end is one picture, which donate.py repeats
-    t=i/(N-12); art.rotation_euler.z=2*math.pi*t*t*t*(t*(6*t-15)+10)-.34; S.render.filepath=f'{OUT}/{i:02d}.png'; bpy.ops.render.render(write_still=True)
+# the stream of milk, which thins as it falls and fades out at the top of the picture
+MILK,t,b,o=nodes('milk'); new=t.nodes.new; b.inputs['Base Color'].default_value=(.86,.77,.62,1); b.inputs['Roughness'].default_value=.3; b.inputs['Subsurface Weight'].default_value=.3; b.inputs['Subsurface Radius'].default_value=(.05,.04,.03)
+co=new('ShaderNodeTexCoord'); sp=new('ShaderNodeSeparateXYZ'); mr=new('ShaderNodeMapRange'); mr.inputs[1].default_value=.93; mr.inputs[2].default_value=1.; mr.inputs[3].default_value=1; mr.inputs[4].default_value=0; tr=new('ShaderNodeBsdfTransparent'); mx=new('ShaderNodeMixShader'); L=t.links
+L.new(co.outputs['Window'],sp.inputs[0]); L.new(sp.outputs[1],mr.inputs[0]); L.new(mr.outputs[0],mx.inputs[0]); L.new(tr.outputs[0],mx.inputs[1]); L.new(b.outputs[0],mx.inputs[2]); L.new(mx.outputs[0],o.inputs[0])
+def stream(y,force):
+    prof=[(.115*force**.5*math.exp(-(h/.05))+.030*force**.5*(1+.55*h),h) for h in [j*j/900*2.2 for j in range(31)]]; q=lathe('stream',prof,MILK,32); q.location=(0,.964*y,TOP-.004)
+    for v in q.data.vertices: v.co.y+=.16*v.co.z**1.5
+    return q
+for i in ONLY:
+    old=tx.image; tx.image=bpy.data.images.load(f'{ART}/{i:02d}.png',check_existing=False); bpy.data.images.remove(old); f=POUR[i][1]; q=stream(*f) if f else None
+    S.render.filepath=f'{OUT}/{i:02d}.png'; bpy.ops.render.render(write_still=True)
+    if q: bpy.data.objects.remove(q)

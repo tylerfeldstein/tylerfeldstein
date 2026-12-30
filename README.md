@@ -67,7 +67,7 @@ I'm available for full-time roles and for consulting. You can read my résumé a
     <td align="center" width="33%">
       <a href="https://buymeacoffee.com/tylerfeldstein"><picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/latte.png">
-        <img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/latte.webp" width="130" alt="A latte in a double-walled glass that turns">
+        <img src="https://raw.githubusercontent.com/tylerfeldstein/tylerfeldstein/main/images/donate/latte.webp" width="130" alt="Milk pours a tulip into a latte in a double-walled glass">
       </picture></a><br>
       <a href="https://buymeacoffee.com/tylerfeldstein"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="130" alt="Buy me a coffee"></a><br>
       <sub>Card</sub>

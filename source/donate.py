@@ -4,7 +4,7 @@ Each coin is one WebP with a real transparent edge, for light and dark pages, an
 The cup above "Buy me a coffee" is the one thing from Blender: see latte.py.
 The older coin-*.gif, coin-still.png and button.png stay, because older releases of the projects still show them.
 Needs numpy, scipy, Pillow, rsvg-convert and the typeface Inter. The marks *.svg are from Simple Icons (CC0); Lightning and Ethereum are the tip jar's signs, cut out of a disc like the others."""
-import numpy as np,subprocess,os,io,sys; from PIL import Image,ImageDraw,ImageFont; from scipy import ndimage as nd; from multiprocessing import Pool
+import numpy as np,subprocess,os,io,sys,json; from PIL import Image,ImageDraw,ImageFont; from scipy import ndimage as nd; from multiprocessing import Pool
 P=960; O=240; N=48; OUT='../images/donate'
 yy,xx=np.mgrid[0:P,0:P].astype('f4'); R=P/2-20; sx=(xx-P/2+.5)/R; sy=(P/2-.5-yy)/R; TH=.085
 a_=lambda x,c,w:np.exp(-((x-c)/w)**2)
@@ -33,18 +33,18 @@ def coin(a):
     return np.clip(img,0,1)**(1/2.0)*255,al
 def one(i):
     t=np.clip(i/(N-12),0,1); im,al=coin(2*np.pi*t*t*t*(t*(6*t-15)+10)-.34); k=P//O; m=lambda A:A.reshape(O,k,O,k,-1).mean((1,3)); A=m(al[...,None]); im=m(im*al[...,None])/np.maximum(A,1e-3); return np.concatenate([im,A*255],-1).clip(0,255).astype('u1')
-def webp(F,name):
+def webp(F,name,ms=60):
     F=[Image.fromarray(f) for f in F]; F[0].save(f'{OUT}/{name}.png',optimize=True); f=f'{OUT}/{name}.webp'
-    F[0].save(f,save_all=True,append_images=F[1:],duration=60,loop=0,quality=72,alpha_quality=85,method=6); print(name,os.path.getsize(f)//1024,'KB')
-def latte(folder):      # the pictures of latte.py, with the rest at the end like the coins
-    F=[np.array(Image.open(f'{folder}/{min(i,N-12):02d}.png').convert('RGBa').resize((O,O),Image.BOX).convert('RGBA')) for i in range(N)]; webp(F,'latte')
+    F[0].save(f,save_all=True,append_images=F[1:],duration=ms,loop=0,quality=72,alpha_quality=85,method=6); print(name,os.path.getsize(f)//1024,'KB')
+def latte(art,folder):      # the pictures of latte.py; the first is the finished tulip, which is also the still picture
+    T=[t for t,_ in json.load(open(art+'/pour.json'))]; webp([np.array(Image.open(f'{folder}/{i:02d}.png').convert('RGBa').resize((O,O),Image.BOX).convert('RGBA')) for i in range(len(T))],'latte',T)
 def button(name,color,ink,K=4):
     W,H_,z=300*K,84*K,56*K; mark=Image.open(io.BytesIO(subprocess.run(['rsvg-convert','-w',str(z-8*K),f'{name}.svg'],capture_output=True,check=True).stdout)).getchannel('A')
     f=Image.new('RGBA',(W,H_),color+(255,)); x,y=16*K,(H_-z)//2; ImageDraw.Draw(f).ellipse((x,y,x+z-1,y+z-1),fill=(255,255,255,255)); f.paste(ink+(255,),(x+4*K,y+4*K),mark)
     ImageDraw.Draw(f).text(((x+z+W-8*K)//2,H_//2),name.capitalize(),font=ImageFont.truetype(os.path.expanduser('~/Library/Fonts/Inter-SemiBold.otf'),42*K),fill=ink+(255,),anchor='mm')
     m=Image.new('L',(W,H_),0); ImageDraw.Draw(m).rounded_rectangle((0,0,W-1,H_-1),16*K,fill=255); f.putalpha(m); f.resize((300,84),Image.LANCZOS).save(f'{OUT}/{name}-button.png',optimize=True)
 if __name__=='__main__':
-    if sys.argv[1:2]==['latte']: sys.exit(latte(sys.argv[2]))
+    if sys.argv[1:2]==['latte']: sys.exit(latte(*sys.argv[2:4]))
     names=sys.argv[1:] or list(COINS)
     for name in names:
         with Pool(8,setup,(name,)) as po: webp(po.map(one,range(N)),name)
