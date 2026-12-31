@@ -1,8 +1,8 @@
-"""The turning coins and the buttons of the block "Donate" on all the project pages:
+"""The cup of the block "Donate" on all the project pages, and the turning coins and buttons that it had before the tip jar (jar.py) took their place:
 for c in bitcoin lightning ethereum zcash monero; do python3 coin.py $c; done; python3 donate.py [names, or all of them]
 Each coin is one WebP with a real transparent edge, for light and dark pages, and one still picture for people who turned movement off.
-The cup above "Buy me a coffee" is the one thing from Blender: see latte.py.
-The older coin-*.gif, coin-still.png and button.png stay, because older releases of the projects still show them.
+The cup above "Buy me a coffee" is from Blender: see latte.py.
+The coins and buttons, and the older coin-*.gif, coin-still.png and button.png, stay, because older releases of the projects still show them.
 Needs numpy, scipy, Pillow, rsvg-convert and the typeface Inter. The marks *.svg are from Simple Icons (CC0); Lightning and Ethereum are the tip jar's signs, cut out of a disc like the others."""
 import numpy as np,subprocess,os,io,sys,json; from PIL import Image,ImageDraw,ImageFont; from scipy import ndimage as nd; from multiprocessing import Pool
 P=960; O=240; N=48; OUT='../images/donate'

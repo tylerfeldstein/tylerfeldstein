@@ -1,4 +1,4 @@
-"""The relief of each coin as a height map, drawn here: the sign, a rim, a beaded ring, lettering, engraved lines: python3 coin.py [bitcoin|lightning|ethereum|zcash|monero]
+"""The relief of each coin as a height map, drawn here: the sign, a rim, a beaded ring, lettering, engraved lines: python3 coin.py [bitcoin|lightning|ethereum|usdc|tron|zcash|monero]
 The signs of Ethereum, Zcash and Monero follow their official marks; the bolt is the one on the tip jar. r/<coin>-m.npy says which parts are the second metal."""
 import numpy as np, math, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -24,7 +24,19 @@ def lightning(): return outline([(13.875,3),(6,13.5),(10.875,13.5),(9.75,21),(18
 def ethereum(): return outline([(12.056,0),(4.69,12.223),(12.056,16.577),(19.421,12.227)],.0475)|outline([(11.944,17.97),(4.58,13.62),(11.944,24),(19.313,13.62)],.0475)
 def zcash(): return outline([(10.992,4.418),(13.006,4.418),(13.006,6.432),(16.281,6.43),(16.281,8.256),(11.201,15.145),(16.281,15.145),(16.281,17.568),(13.006,17.568),(13.006,19.574),(10.994,19.574),(10.994,17.568),(7.72,17.568),(7.72,15.742),(12.794,8.854),(7.719,8.854),(7.719,6.432),(10.992,6.432)],.077)
 def monero(): return outline([(4.195,5.729),(12,13.545),(19.805,5.73),(19.805,15.825),(23.382,15.825),(22.245,18.236),(17.205,18.236),(17.205,11.885),(13.819,15.306),(12.031,17.096),(10.217,15.306),(6.795,11.886),(6.795,18.237),(1.758,18.237),(.618,15.825),(4.195,15.825)],.0535)
-COINS={'bitcoin':(bitcoin,('VIRES IN NUMERIS',.112),('TWENTY-ONE MILLION',.098)),'lightning':(lightning,('INSTANT BITCOIN',.112),('TWENTY-ONE MILLION',.098)),'ethereum':(ethereum,('WORLD COMPUTER',.112),('PROOF OF STAKE',.112)),'zcash':(zcash,('ZERO KNOWLEDGE',.112),('TWENTY-ONE MILLION',.098)),'monero':(monero,('PRIVATE BY DEFAULT',.098),('ONE EQUALS ONE',.112))}
+def strokes(lines,w,scale):
+    im=Image.new('L',(N,N),0); d=ImageDraw.Draw(im); q=lambda p:(R+(p[0]-12)*scale*R,R+(p[1]-12)*scale*R); k=w*scale*R
+    for l in lines:
+        d.line([q(p) for p in l],fill=255,width=int(k),joint='curve')
+        for p in l: x,y=q(p); d.ellipse((x-k/2,y-k/2,x+k/2,y+k/2),fill=255)
+    return np.array(im)>127
+def tron(): A,B_,C,D,E=(3.2,3.4),(17.0,5.8),(21.0,9.6),(10.4,21.4),(12.0,10.6); return strokes([[A,B_,C,D,A],[A,E,D],[B_,E,C]],1.15,.052)
+def usdc():
+    im=Image.new('L',(N,N),0); d=ImageDraw.Draw(im); F=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf',int(N*.44)); d.text((R,R),'$',font=F,fill=255,anchor='mm')
+    q=.60*R; w=int(.085*R)
+    for a in (118,-62): d.arc((R-q,R-q,R+q,R+q),a,a+124,fill=255,width=w)
+    return np.array(im)>127
+COINS={'usdc':(usdc,('DIGITAL DOLLARS',.112),('ONE EQUALS ONE',.112)),'tron':(tron,('DECENTRALIZE THE WEB',.085),('PROOF OF STAKE',.112)),'bitcoin':(bitcoin,('VIRES IN NUMERIS',.112),('TWENTY-ONE MILLION',.098)),'lightning':(lightning,('INSTANT BITCOIN',.112),('TWENTY-ONE MILLION',.098)),'ethereum':(ethereum,('WORLD COMPUTER',.112),('PROOF OF STAKE',.112)),'zcash':(zcash,('ZERO KNOWLEDGE',.112),('TWENTY-ONE MILLION',.098)),'monero':(monero,('PRIVATE BY DEFAULT',.098),('ONE EQUALS ONE',.112))}
 name=sys.argv[1] if len(sys.argv)>1 else 'bitcoin'; sign,top,low=COINS[name]; B=sign()
 H=np.zeros((N,N),'f4')
 # field, slightly dished, with fine engraved sun lines that stop short of the letter
